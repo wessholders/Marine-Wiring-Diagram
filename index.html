@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marine Wiring Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Marine DC planning</p>
+          <h1>Wiring Plan Builder</h1>
+        </div>
+        <div class="project-actions">
+          <span class="save-status" id="saveStatus">Unsaved changes</span>
+          <button class="secondary-action" id="resetPlan" type="button">Reset</button>
+          <button class="secondary-action" id="savePlan" type="button">Save</button>
+          <button class="primary-action" id="printPlan" type="button">Print</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="planner-panel" aria-label="Guided planner">
+          <section class="planner-step">
+            <div class="step-header">
+              <span class="step-index">01</span>
+              <div>
+                <h2>Battery Bank</h2>
+                <p>Choose the supply system for this plan.</p>
+              </div>
+            </div>
+            <label class="field-label" for="bankName">Bank name</label>
+            <input id="bankName" class="text-input" maxlength="28" type="text" />
+            <div class="segmented" id="voltageOptions" aria-label="Battery voltage"></div>
+            <label class="checkbox-row">
+              <input id="includeCharger" type="checkbox" />
+              <span>Charging source</span>
+            </label>
+          </section>
+
+          <section class="planner-step">
+            <div class="step-header">
+              <span class="step-index">02</span>
+              <div>
+                <h2>Distribution</h2>
+                <p>Main protection, bus bars, fuse panel, and switch panel.</p>
+              </div>
+            </div>
+            <label class="field-label" for="switchCount">Switch positions</label>
+            <div class="number-row">
+              <button class="icon-button" data-adjust-switch="-1" type="button" aria-label="Decrease switches">-</button>
+              <input id="switchCount" class="number-input" min="1" max="12" type="number" />
+              <button class="icon-button" data-adjust-switch="1" type="button" aria-label="Increase switches">+</button>
+            </div>
+            <div class="switch-labels" id="switchLabels"></div>
+          </section>
+
+          <section class="planner-step load-step">
+            <div class="step-header">
+              <span class="step-index">03</span>
+              <div>
+                <h2>Boat Loads</h2>
+                <p>Select what the boat needs powered.</p>
+              </div>
+            </div>
+            <div class="load-grid" id="loadGrid"></div>
+          </section>
+        </aside>
+
+        <section class="diagram-panel" aria-label="Interactive wiring diagram">
+          <div class="diagram-toolbar">
+          <div>
+            <p class="panel-label">Generated diagram</p>
+            <h2 id="diagramTitle">House DC System</h2>
+          </div>
+          <div class="view-toggle" id="viewToggle" aria-label="Diagram view"></div>
+          <div class="zoom-controls" aria-label="Diagram zoom">
+            <button id="zoomOut" type="button" aria-label="Zoom out">-</button>
+            <span id="zoomLevel">100%</span>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button id="zoomReset" type="button">Fit</button>
+          </div>
+          <div class="popover hover-readout" id="diagramPopover" hidden></div>
+          <div class="legend">
+            <span><i class="legend-line positive"></i>Positive</span>
+            <span><i class="legend-line negative"></i>Negative return</span>
+            <span><i class="legend-line control"></i>Control</span>
+          </div>
+          </div>
+          <div class="diagram-canvas" id="diagramCanvas">
+            <svg id="diagramSvg" role="img" aria-labelledby="diagramTitle"></svg>
+          </div>
+        </section>
+
+        <aside class="details-panel" aria-label="Plan details">
+          <section class="detail-section selected-detail">
+            <p class="panel-label">Selection</p>
+            <div id="selectionDetail"></div>
+          </section>
+
+          <section class="detail-section">
+            <p class="panel-label">Validation</p>
+            <ul class="status-list" id="validationList"></ul>
+          </section>
+
+          <section class="detail-section">
+            <p class="panel-label">Shopping List</p>
+            <ul class="shopping-list" id="shoppingList"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
